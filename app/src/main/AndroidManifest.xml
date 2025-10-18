@@ -29,9 +29,6 @@
             android:name=".CartActivity"
             android:exported="false" />
         <activity
-            android:name=".ShopOwnerActivity"
-            android:exported="false" /> <!-- Launcher Activity (Login Screen) -->
-        <activity
             android:name=".LoginActivity"
             android:exported="true">
             <intent-filter>
@@ -43,8 +40,8 @@
         <activity android:name=".RegisterActivity" /> <!-- Main Screen (after login) -->
         <activity android:name=".MainActivity" />
         <activity android:name=".ProductActivity" />
-        <activity android:name=".AddProductActivity" />
-        <activity android:name=".ViewProductsActivity" />
+        <activity android:name=".ProductDetailsActivity" />
+
     </application>
 
 </manifest>

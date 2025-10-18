@@ -1,4 +1,4 @@
-package com.example.laihari
+package com.example.laibhariuser
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

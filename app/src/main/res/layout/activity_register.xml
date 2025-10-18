@@ -48,37 +48,6 @@
             android:inputType="textPassword"
             android:layout_marginTop="8dp"/>
 
-        <!-- User Type Selection -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Select User Type"
-            android:layout_marginTop="16dp"
-            android:textStyle="bold"/>
-
-        <RadioGroup
-            android:id="@+id/radioUserType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="8dp">
-
-            <RadioButton
-                android:id="@+id/radioCustomer"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Customer"
-                android:checked="true"/>
-
-            <RadioButton
-                android:id="@+id/radioShopOwner"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Shop Owner"/>
-        </RadioGroup>
-
         <Button
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"

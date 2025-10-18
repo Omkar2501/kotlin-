@@ -1,4 +1,4 @@
-package com.example.laihari
+package com.example.laibhariuser
 
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -12,7 +12,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.FirebaseDatabase
 
 class LoginActivity : AppCompatActivity() {
 
@@ -58,15 +57,10 @@ class LoginActivity : AppCompatActivity() {
             auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
-                        val uid = auth.currentUser?.uid
-                        if (uid != null) {
-                            getUserTypeAndRedirect(uid, btnLogin)
-                        } else {
-                            resetButton(btnLogin)
-                            Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show()
-                            startActivity(Intent(this, MainActivity::class.java))
-                            finish()
-                        }
+                        resetButton(btnLogin)
+                        Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show()
+                        startActivity(Intent(this, MainActivity::class.java))
+                        finish()
                     } else {
                         resetButton(btnLogin)
                         showError("Error: ${task.exception?.message}")
@@ -79,32 +73,6 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun getUserTypeAndRedirect(uid: String, btnLogin: Button) {
-        FirebaseDatabase.getInstance().getReference("Users")
-            .child(uid)
-            .get()
-            .addOnSuccessListener { snapshot ->
-                resetButton(btnLogin)
-
-                val userType = snapshot.child("userType").getValue(String::class.java) ?: "Customer"
-                Toast.makeText(this, "Login Successful as $userType", Toast.LENGTH_SHORT).show()
-
-                val nextActivity = if (userType == "ShopOwner") {
-                    ShopOwnerActivity::class.java
-                } else {
-                    MainActivity::class.java
-                }
-                startActivity(Intent(this, nextActivity))
-                finish()
-            }
-            .addOnFailureListener { exception ->
-                resetButton(btnLogin)
-                showError("Failed to get user data: ${exception.message}")
-                startActivity(Intent(this, MainActivity::class.java))
-                finish()
-            }
-    }
-
     private fun resetButton(button: Button) {
         button.isEnabled = true
         button.text = "Login"
@@ -115,7 +83,6 @@ class LoginActivity : AppCompatActivity() {
         Log.e(TAG, message)
     }
 
-    // ✅ Same internet connectivity check as RegisterActivity
     private fun isConnected(): Boolean {
         val cm = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
         val network = cm.activeNetwork ?: return false
@@ -127,25 +94,9 @@ class LoginActivity : AppCompatActivity() {
         super.onStart()
         val currentUser = auth.currentUser
         if (currentUser != null) {
-            val uid = currentUser.uid
-            FirebaseDatabase.getInstance().getReference("Users")
-                .child(uid)
-                .get()
-                .addOnSuccessListener { snapshot ->
-                    val userType = snapshot.child("userType").getValue(String::class.java) ?: "Customer"
-
-                    val nextActivity = if (userType == "ShopOwner") {
-                        ShopOwnerActivity::class.java
-                    } else {
-                        MainActivity::class.java
-                    }
-                    startActivity(Intent(this, nextActivity))
-                    finish()
-                }
-                .addOnFailureListener {
-                    startActivity(Intent(this, MainActivity::class.java))
-                    finish()
-                }
+            // Directly go to MainActivity for existing users
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
         }
     }
 }

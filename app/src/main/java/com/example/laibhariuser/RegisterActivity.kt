@@ -1,4 +1,4 @@
-package com.example.laihari
+package com.example.laibhariuser
 
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -8,7 +8,6 @@ import android.util.Log
 import android.util.Patterns
 import android.widget.Button
 import android.widget.EditText
-import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -35,23 +34,21 @@ class RegisterActivity : AppCompatActivity() {
         val etConfirm = findViewById<EditText>(R.id.etConfirmPassword)
         val btnRegister = findViewById<Button>(R.id.btnRegister)
         val tvLogin = findViewById<TextView>(R.id.tvGoLogin)
-        val radioShopOwner = findViewById<RadioButton>(R.id.radioShopOwner)
 
         btnRegister.setOnClickListener {
             val name = etName.text.toString().trim()
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString()
             val confirm = etConfirm.text.toString()
-            val userType = if (radioShopOwner.isChecked) "ShopOwner" else "Customer"
 
-            // Check internet before registering
+            // Internet check
             if (!isConnected()) {
                 showError("No internet connection. Please check your network.")
                 return@setOnClickListener
             }
 
             if (validateInputs(name, email, password, confirm)) {
-                registerUser(name, email, password, userType)
+                registerUser(name, email, password)
             }
         }
 
@@ -81,21 +78,17 @@ class RegisterActivity : AppCompatActivity() {
         return true
     }
 
-    private fun registerUser(name: String, email: String, password: String, userType: String) {
+    private fun registerUser(name: String, email: String, password: String) {
         val btnRegister = findViewById<Button>(R.id.btnRegister)
         btnRegister.isEnabled = false
         btnRegister.text = "Creating Account..."
 
-        Log.d(TAG, "Attempting to register: $email")
-
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    Log.d(TAG, "Registration successful")
-                    saveUserData(name, email, userType)
+                    saveUserData(name, email)
                 } else {
                     val error = task.exception?.message ?: "Unknown error"
-                    Log.e(TAG, "Registration failed: $error")
                     showError("Registration failed: $error")
                     btnRegister.isEnabled = true
                     btnRegister.text = "Register"
@@ -103,7 +96,7 @@ class RegisterActivity : AppCompatActivity() {
             }
     }
 
-    private fun saveUserData(name: String, email: String, userType: String) {
+    private fun saveUserData(name: String, email: String) {
         val user = auth.currentUser
         val btnRegister = findViewById<Button>(R.id.btnRegister)
 
@@ -111,14 +104,15 @@ class RegisterActivity : AppCompatActivity() {
             val userData = hashMapOf(
                 "name" to name,
                 "email" to email,
-                "userType" to userType
+                "userType" to "User"
             )
 
             Firebase.database.reference.child("Users").child(user.uid).setValue(userData)
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         Toast.makeText(this, "Registration successful!", Toast.LENGTH_LONG).show()
-                        redirectUser(userType)
+                        startActivity(Intent(this, MainActivity::class.java))
+                        finish()
                     } else {
                         showError("Failed to save user data: ${task.exception?.message}")
                         btnRegister.isEnabled = true
@@ -132,22 +126,11 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
-    private fun redirectUser(userType: String) {
-        val intent = if (userType == "ShopOwner") {
-            Intent(this, ShopOwnerActivity::class.java)
-        } else {
-            Intent(this, MainActivity::class.java)
-        }
-        startActivity(intent)
-        finish()
-    }
-
     private fun showError(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
         Log.e(TAG, message)
     }
 
-    // ✅ New and safer internet connectivity check
     private fun isConnected(): Boolean {
         val cm = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
         val network = cm.activeNetwork ?: return false

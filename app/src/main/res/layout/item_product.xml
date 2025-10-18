@@ -1,9 +1,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="10dp"
-    android:background="@android:color/white">
+    android:padding="8dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
     <ImageView
         android:id="@+id/imgProduct"
@@ -12,25 +11,19 @@
         android:scaleType="centerCrop" />
 
     <TextView
-        android:id="@+id/txtProductName"
+        android:id="@+id/tvName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textStyle="bold"
+        android:text="Product Name"
         android:textSize="16sp"
-        android:paddingTop="4dp" />
+        android:textColor="@android:color/black"
+        android:layout_marginTop="4dp"/>
 
     <TextView
-        android:id="@+id/txtProductPrice"
+        android:id="@+id/tvPrice"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#888888"
-        android:textSize="14sp" />
-    <TextView
-        android:id="@+id/txtProductCategory"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#888888"
+        android:text="₹0.0"
         android:textSize="14sp"
-        android:paddingTop="2dp"/>
-
+        android:textColor="@android:color/holo_red_dark"/>
 </LinearLayout>
