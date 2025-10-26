@@ -11,8 +11,10 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 import ProductModel
 import CartModel
+import android.content.Intent
 
 class ProductDetailsActivity : AppCompatActivity() {
+
     private var product: ProductModel? = null
     private lateinit var imgProduct: ImageView
     private lateinit var tvName: TextView
@@ -133,7 +135,14 @@ class ProductDetailsActivity : AppCompatActivity() {
         }
 
         btnOrder.setOnClickListener {
-            Toast.makeText(this, "Order placed", Toast.LENGTH_SHORT).show()
+            val currentProduct = product ?: return@setOnClickListener
+            val intent = Intent(this, OrderFormActivity::class.java)
+            intent.putExtra("productId", currentProduct.productId)
+            intent.putExtra("productName", currentProduct.productName)
+            intent.putExtra("productPrice", currentProduct.productPrice?.toDouble() ?: 0.0)
+            intent.putExtra("productImage", currentProduct.imageBase64 ?: "")
+            startActivity(intent)
         }
+
     }
 }

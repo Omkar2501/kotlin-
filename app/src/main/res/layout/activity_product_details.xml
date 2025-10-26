@@ -2,76 +2,92 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    android:background="@android:color/white">
+    android:background="@android:color/white"
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Product Image -->
         <ImageView
             android:id="@+id/imgProduct"
             android:layout_width="match_parent"
-            android:layout_height="250dp"
+            android:layout_height="220dp"
             android:scaleType="centerCrop"
             android:layout_marginBottom="12dp" />
 
+        <!-- Product Name -->
         <TextView
             android:id="@+id/tvName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="22sp"
+            android:text="Product Name"
             android:textStyle="bold"
-            android:textColor="@android:color/black"
+            android:textSize="20sp"
             android:layout_marginBottom="8dp" />
 
+        <!-- Product Description -->
         <TextView
             android:id="@+id/tvDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="Product Description"
             android:textSize="16sp"
-            android:textColor="@android:color/darker_gray"
             android:layout_marginBottom="8dp" />
 
+        <!-- Product Price -->
         <TextView
             android:id="@+id/tvPrice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="20sp"
+            android:text="₹0"
+            android:textSize="18sp"
+            android:textStyle="bold"
             android:textColor="#1C8DC5"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="8dp" />
 
+        <!-- Size Selection -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Select Size:"
             android:textSize="16sp"
-            android:textColor="@android:color/black"
-            android:layout_marginBottom="6dp" />
+            android:layout_marginBottom="4dp" />
 
         <Spinner
             android:id="@+id/spinnerSize"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="16dp" />
 
-        <Button
-            android:id="@+id/btnCart"
+        <!-- Buttons -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add to Cart"
-            android:backgroundTint="@color/purple_500"
-            android:textColor="@android:color/white"
-            android:layout_marginBottom="12dp" />
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:weightSum="2">
 
-        <Button
-            android:id="@+id/btnOrderNow"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Order Now"
-            android:backgroundTint="#29BDAC"
-            android:textColor="@android:color/white" />
+            <Button
+                android:id="@+id/btnCart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Add to Cart"
+                android:backgroundTint="#1C8DC5"
+                android:textColor="@android:color/white"
+                android:layout_marginEnd="8dp" />
 
+            <Button
+                android:id="@+id/btnOrderNow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Order Now"
+                android:backgroundTint="#29BDAC"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

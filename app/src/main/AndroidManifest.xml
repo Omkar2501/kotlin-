@@ -41,6 +41,8 @@
         <activity android:name=".MainActivity" />
         <activity android:name=".ProductActivity" />
         <activity android:name=".ProductDetailsActivity" />
+        <activity android:name=".OrderFormActivity" />
+        <activity android:name=".OrderDetailsActivity" />
 
     </application>
 
