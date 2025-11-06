@@ -5,13 +5,15 @@ import android.util.Base64
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class OrdersAdapter(
     private val orders: List<OrderModel>,
-    private val onItemClick: (OrderModel) -> Unit
+    private val onItemClick: (OrderModel) -> Unit,
+    private val onCancelClick: (OrderModel) -> Unit
 ) : RecyclerView.Adapter<OrdersAdapter.OrderViewHolder>() {
 
     inner class OrderViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -19,6 +21,7 @@ class OrdersAdapter(
         val tvName: TextView = itemView.findViewById(R.id.tvOrderName)
         val tvStatus: TextView = itemView.findViewById(R.id.tvOrderStatus)
         val tvTotal: TextView = itemView.findViewById(R.id.tvOrderTotal)
+        val btnCancel: Button = itemView.findViewById(R.id.btnCancelOrder)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderViewHolder {
@@ -44,5 +47,13 @@ class OrdersAdapter(
         }
 
         holder.itemView.setOnClickListener { onItemClick(order) }
+
+        holder.btnCancel.setOnClickListener { onCancelClick(order) }
+
+        if (order.status == "Cancelled" || order.status == "Delivered") {
+            holder.btnCancel.visibility = View.GONE
+        } else {
+            holder.btnCancel.visibility = View.VISIBLE
+        }
     }
 }

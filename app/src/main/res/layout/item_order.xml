@@ -43,5 +43,16 @@
             android:text="Total: ₹0"
             android:textSize="14sp"
             android:layout_marginTop="4dp" />
+        <Button
+            android:id="@+id/btnCancelOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cancel Order"
+            android:textSize="14sp"
+            android:padding="6dp"
+            android:background="#F44336"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="6dp"/>
+
     </LinearLayout>
 </LinearLayout>

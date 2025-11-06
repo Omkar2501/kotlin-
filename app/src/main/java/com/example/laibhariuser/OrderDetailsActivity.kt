@@ -1,5 +1,6 @@
 package com.example.laibhariuser
 
+import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Base64
@@ -43,6 +44,17 @@ class OrderDetailsActivity : AppCompatActivity() {
             imgProduct.setImageBitmap(bitmap)
         } catch (e: Exception) {
             e.printStackTrace()
+        }
+
+        // ✅ OPEN PRODUCT DETAILS PAGE ON IMAGE CLICK
+        imgProduct.setOnClickListener {
+            val intent = Intent(this, ProductDetailsActivity::class.java)
+            intent.putExtra("productName", productName)
+            intent.putExtra("productImage", productImage)
+            intent.putExtra("pricePerUnit", pricePerUnit)
+            intent.putExtra("quantity", quantity)
+            intent.putExtra("status", status)
+            startActivity(intent)
         }
     }
 }
